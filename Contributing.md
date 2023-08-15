@@ -1,0 +1,32 @@
+# Setup for Contributing
+
+## All Platforms
+
+Ensure 'bc' and 'shellcheck' are installed and the base directory /bin path is executable (e.g. you may need to run `chmod -R 774 bin`).
+Pull the code and from the base directory run `mvn clean verify` to build.
+
+## Windows with Windows Subsystem for Linux (WSL)
+
+See the wiki pages for [Windows Home](Windows-Home-with-IntelliJ-Ultimate) and [Windows Pro](Windows-Pro-with-IntelliJ-Community-Edition).
+
+If you have neither Intellij Ultimate nor Windows Pro you can use these docs to help you figure out how to use the IDE
+of your choice and contribute your findings and docs with a pull request.
+
+# Architecture
+
+The core of the language is the Antlr4 Lexer and Parser in src/main/antlr4.  Antlr parses the Bashpile script into a parse tree and we use a visitor pattern on the tree in BashpileMain.  The visitor (BashpileVisitor) builds up a Translation object.  Each visit call (e.g. BashpileVisitor.visitIdExpression(context)) returns a Translation object that represents that node.  Parent nodes typically create a Translation from the child node Translations.  Those translations have a body, a preamble and type data.  A preamble is Bashscript that needs to be run before the body of the translation.  This is to support the Subshell Workaround and Nested Command Substitution Workarounds (see below).
+
+The BashpileVisitor delegates the implementation of visiting to a TranslationEngine with only the BashTranslationEngine being supported at this time.
+
+# Concepts
+
+* Inlines - Inlines are the Bashpile version of Bash Command Substitutions.  Bashpile both supports Inlines and implements other features with Command Substitutions so we needed to distinguish them.  Also Inlines are much faster to say.
+
+# Workarounds
+
+## Subshell Workaround
+Subshell errored exit codes are ignored in Bash despite all configurations.  This workaround explicitly propagates errored exit codes.
+TODO more detail
+
+## Nested Command Substitution Workaround
+TODO
