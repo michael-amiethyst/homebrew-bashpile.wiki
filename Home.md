@@ -5,7 +5,7 @@ Welcome to the bashpile wiki!
 
 # Features
 
-We have so many features that they need their own page: (Features)[Features].
+We have so many features that they need their own page: [Features](Features).
 
 ## Whitespace ignoring
 
