@@ -4,7 +4,7 @@ Welcome to the bashpile wiki!
 
 # Features
 
-We have so many features that they need their own page: [Features](Features).
+We have so many [features](Features) that they need their own page.  Or you can see them in action with an [example script](Example Script).
 
 # Getting Started
 
