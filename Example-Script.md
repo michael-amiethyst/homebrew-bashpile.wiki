@@ -1,22 +1,17 @@
 # Example Script
 
-TODO convert to script
-
-We will go into details from simple language features like Types to complex ones like Functions.
-
-## Comments and Documentation Blocks
-
 ```
-// Comments are supported
-/*
-    Multiline comments
-    are supported.
-*/
-
 /**
- * BashpileDocs are like JavaDocs.
- * They are treated like comments for now.
-*/
+ * We will go into details from simple language features like Types to complex ones like Functions.
+ *
+ * First up: we have BashpileDocs, similar to JavaDocs.
+ */
+
+ /*
+    We also have multiline comments.
+  */
+
+// As well as regular, single line comments.
 ```
 
 ## Whitespace ignoring
