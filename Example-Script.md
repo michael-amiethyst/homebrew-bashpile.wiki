@@ -1,5 +1,3 @@
-# Example Script
-
 ```
 /**
  * We will go into details from simple language features like Types to complex ones like Functions.
@@ -12,14 +10,13 @@
   */
 
 // As well as regular, single line comments.
-```
 
-## Whitespace ignoring
+/*
+ * We also ignore whitespace (except for Python-style indents, see below).
+ * As an example, the Bash command `export var = value` fails because of the spaces around the equals, but a Bashpile assign can be:
+ */
 
-The Bash command `export var = value` fails because of the spaces around the equals, but a Bashpile assign can be `var: type = value` (types explained below).  Bashpile adds in `export` or `local` keywords as needed behind the scenes.  E.g.
-
-```
-x: int = 42
+x: int = 42 // note the ': int' for strong typing, explained next
 _hello: str = "world"
 ```
 
