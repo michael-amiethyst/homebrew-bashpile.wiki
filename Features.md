@@ -1,8 +1,5 @@
 # Features
 
-At a high level Bashpile provides a modern Python like syntax with some ideas from Java.
-The language compiles (transpiles) to Bash version 5 so it can run on virtually all Linux distros.
-
 We will go into details from simple language features like Types to complex ones like Functions.
 
 ## Comments and Documentation Blocks
