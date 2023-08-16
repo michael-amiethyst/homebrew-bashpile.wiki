@@ -1,6 +1,7 @@
-Welcome to the bashpile wiki!
+# Overview
 
-[Contributing](Contributing)
+At a high level Bashpile provides a modern Python like syntax with some ideas from Java.
+The language compiles (transpiles) to Bash version 5 so it can run on virtually all Linux distros.
 
 # Features
 
