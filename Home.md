@@ -6,78 +6,51 @@ Welcome to the bashpile wiki!
 
 We have so many features that they need their own page: [Features](Features).
 
-## Whitespace ignoring
+# Getting Started
 
-The Bash command `export var = "value"` fails but a Bashpile assign can be `var = value`.
+There are two ways to run Bashpile.  Both of them need to be installed via Homebrew.
 
-## Easy Calculations
+1. Install [Homebrew](https://brew.sh/) if it is not already installed
+2. Ensure Homebrew's new `bin` directory is added to your path for non-interactive login Bash scripts 
+   1. E.g. in ~/.bash_profile, ~/.bash_login, or ~/.profile, directly or indirectly.
+3. Run `brew install michael-amiethyst/bashpile/bashpile`
 
-You can use floating point math easily as well as parenthesis.  
-The *nix command `bc` is used under the hood.
+## Run Directly
 
-## Automatic 'Strict Mode'
-We add a `set -euo pipefail` at the top of the generated Bash script for easy debugging.
-See [Bash Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
+You can run a Bashpile script directly and have the compile happen in the background.  This is best for frequently changing scripts in an environment where Bashpile is installed.
 
-## Multiple Shell Support
-Bashpile is written to be extensible with different target script languages, not just Bash 5.
+1. Install [Homebrew](https://brew.sh/) if it is not already installed
+   1. Ensure Homebrew's new `bin` directory is added to your path for non-interactive login Bash scripts 
+   2. E.g. in ~/.bash_profile, ~/.bash_login, or ~/.profile, directly or indirectly.
+2. Run `brew install michael-amiethyst/bashpile/bashpile`
+3. Create and run just like a Bash script but with a different shebang line:
+   1. Create the Bashpile script, such as:
+       ```
+       #!/usr/bin/env bashpile
+    
+       print("Hello World")
+       ```
+   2. Make it executable with `chmod 755 SCRIPT_NAME` or `sudo chmod 755 SCRIPT_NAME`
+   3. Run it with `./SCRIPT_NAME`
 
-## Anonymous Blocks and automatic Lexcical Scoping
+## Deployed 
 
-With a simple
-```
-block:
-    pythonLikeBlocks = 1.0
-```
-you can declare an anonymous block and all declarations within will be lexically scoped
-(undefined outside of the block).
+You can also compile the script to a separate Bash script file for deployment.  This is for when you want to inspect the generated code, modify the script infrequently or run the code in an environment without Bashpile installed (e.g. a production system or a minimal virtual machine).
 
-## Simplified Functions
+1. Install [Homebrew](https://brew.sh/) if it is not already installed
+2. Run `brew install michael-amiethyst/bashpile/bashpile`
+3. Create and run just like a Bash script but with the Bashpile compiler (bpc) on the shebang line:
+    1. Create the Bashpile script, such as:
+        ```
+        #!/usr/bin/env bpc
+     
+        print("Hello World")
+        ```
+    2. Make it executable with `chmod 755 SCRIPT_NAME` or `sudo chmod 755 SCRIPT_NAME`
+    3. Run it with `./SCRIPT_NAME`
+    4. This will generate a `SCRIPT_NAME.bpt` file (BPT stands for Bashpile Translation)
+    5. Run the generated script with `./SCRIPT_NAME.bpt`.
 
-In bashpile you can return strings from functions and don't need to worry about
-the shell silently suppressing silly sub-shell slip-ups, circumventing superior string subroutines simply.
+# Contributing
 
-Without the alliteration we handle the portability of the syntax, subshell complexities and exit code quirks of Bash.
-
-### Tags for functions and anonymous blocks
-
-You can tag functions with the syntax
-
-```
-function name(args) ["tag1" "tag2" "etc"]:
-    ...
-```
-
-future tooling will pick up on these embedded comments.  
-Tag functions for a given data flow, a layer or whatever you can think of!
-
-### Function forward declarations
-
-In Bash you need to declare a (helper) function before you can use it.  This leads to constructions like:
-
-```
-helperFunction() {
-    ... $1 ... $2 ...
-}
-
-someLargeFunction() {
-    ...
-    helperFunction $x $y
-}
-```
-
-Now you can declare a function beforehand and implement it where it makes sense:
-```
-function helperFunction(arg1, arg2)
-
-function someLargeFunction() ["mainFlow"]:
-   ...
-   helperFunction(x, y)
-   
-function helperFunction(arg1, arg2):
-    ... arg1 ... arg2
-    ...
-print("args are also lexically scoped and undefined here")
-```
-
-This helps let the code flow more naturally from top to bottom.
+See [Contributing](Contributing).
