@@ -1,4 +1,4 @@
-The Bashpile Runner, Bashpile Scrpt (bpr.bps) uses many of the currently supported features.  We will use `////` as our Wiki comments and normal comments `//` as the script comments.
+The Bashpile Runner (bpr.bps) uses many of the currently supported features.  `////` are comments added for this page and normal comments `//` are the original comments.
 
 ```java
 #!/usr/bin/env bpr
