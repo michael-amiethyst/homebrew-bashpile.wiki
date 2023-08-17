@@ -38,3 +38,5 @@ translatedFilename: str = #(
     #(chmod 755 $translatedFilename)
     #("$translatedFilename" "$@")
 ```
+
+This script didn't have anonymous blocks, functions or function forward declarations.
