@@ -2,8 +2,7 @@
 
 ## All Platforms
 
-Ensure 'bc' and 'shellcheck' are installed and the base directory /bin path is executable (e.g. you may need to run `chmod -R 774 bin`).
-Pull the code and from the base directory run `mvn clean verify` to build.
+Install (see quickstart) to ensure the needed dependencies are installed.  Pull the code with HTTPS and commit with GitHub Desktop or personal token.
 
 ## Windows with Windows Subsystem for Linux (WSL)
 
