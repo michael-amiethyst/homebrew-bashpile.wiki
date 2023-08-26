@@ -57,6 +57,32 @@ block:
 you can declare an anonymous block (like a function with no name) and all declarations within will be lexically scoped
 (undefined outside the block).
 
+## Conditionals
+
+```
+myVar: str
+if unset arguments[1]:
+    // arguments[1] the equivalent of $1.  Bashpile favors readability over being pithy
+    myVar = arguments[1]
+else:
+    myVar = "default"
+
+if isEmpty otherVar:
+    // do something, isNotEmpty also a keyword
+
+if #(cat filename | grep regex >/dev/null):
+    // do something when regex found
+
+if (5 - 5):
+    // using the Bash 0 is true, anything else is false
+    // even though this is the opposite of C and most languages
+
+if not (5 - 5):
+    // 0 is false, anything else is true with a not
+
+// else if, equality, other keywords not yet supported
+```
+
 ## Simplified Functions
 
 In bashpile you can return strings or ints from functions easily.  Bashpile handles the portability of the syntax, subshell complexities and exit code quirks of Bash for you.
