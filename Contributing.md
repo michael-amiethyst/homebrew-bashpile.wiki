@@ -22,12 +22,19 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
     2. Update Formula/bashpile.rb with new version
     3. Update changelog with new version
 2. Do the thing
-3. Test with a mvn clean build and brew install
+    1. testrig TODO
+    2. testrig tokens TODO
+    3. `mvn clean verify -Dmaven.test.skip=true -f pom.xml` and `mvn clean verify -Dskip.surefire.tests=true -f pom.xml`
+3. Test with a mvn clean verify and brew install
     1. TODO steps for brew install
 
 # Create a PR
 
 TODO
+
+# After Merge
+
+Run bin/deploy
 
 # Workarounds
 
