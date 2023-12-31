@@ -15,6 +15,20 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
 
 * Inlines - Inlines are the Bashpile version of Bash Command Substitutions.  Bashpile both supports Inlines and implements other features with Command Substitutions so we needed to distinguish them.  Also Inlines are much faster to say.
 
+# Create a branch
+
+1. Increment version
+    1. Update pom.xml with new version
+    2. Update Formula/bashpile.rb with new version
+    3. Update changelog with new version
+2. Do the thing
+3. Test with a mvn clean build and brew install
+    1. TODO steps for brew install
+
+# Create a PR
+
+TODO
+
 # Workarounds
 
 ## Subshell Workaround
