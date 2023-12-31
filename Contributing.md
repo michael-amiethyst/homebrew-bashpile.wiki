@@ -34,7 +34,8 @@ TODO
 
 # After Merge
 
-Run bin/deploy
+1. Publish release with your version
+2. Run bin/deploy to deploy to brew
 
 # Workarounds
 
