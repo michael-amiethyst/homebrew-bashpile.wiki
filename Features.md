@@ -19,7 +19,7 @@ We will go into details from simple language features like Types to complex ones
 
 ## Whitespace ignoring
 
-The Bash command `export var = value` fails because of the spaces around the equals, but a Bashpile assign can be `var: type = value` (types explained below).  Bashpile adds in `export` or `local` keywords as needed behind the scenes.  E.g.
+The Bash command `export var = value` fails because of the spaces around the equals, but a Bashpile assign can be `var: type = value` (types explained below). E.g.
 
 ```
 x: int = 42
@@ -38,6 +38,10 @@ You can use an easy `print()` line.  E.g.
 print(42)
 action: str = "To boldly go"
 print(action)
+// or, if you need to export
+advice: exported str = "Don't panic"
+// you can tag variables as readonly (currently not enforced, but on the roadmap)
+isThisAwesome: readonly exported bool = true
 ```
 
 ## Easy Calculations
@@ -74,13 +78,14 @@ if #(cat filename | grep regex >/dev/null):
     // do something when regex found
 
 if (5 - 5):
-    // using the Bash 0 is true, anything else is false
+    print("This is run because Bashpile is using the Bash convention of 0 being true, and anything else is false")
     // even though this is the opposite of C and most languages
 
 if not (5 - 5):
-    // 0 is false, anything else is true with a not
+    print("This is not run")
 
-// else if, equality, other keywords not yet supported
+if 4 < 5 and 7 >= 9:
+    print("This translation actually needs to use two work-arounds that you don't need to worry about")
 ```
 
 ## Simplified Functions
