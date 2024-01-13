@@ -97,12 +97,13 @@ In bashpile you can return strings or ints from functions easily.  Bashpile hand
 You can tag functions with the syntax
 
 ```
-function myFunction: int(myFloat: float, myString: string) ["tag1" "tag2" "etc"]:
+function myFunction(myFloat: float, myString: string) ["tag1" "tag2" "etc"] -> int:
     ...
 ```
 
-future tooling will pick up on these embedded comments.  
+Future tooling will pick up on these embedded comments.  
 Tag functions for a given data flow, a layer or whatever you can think of!
+They can be used similar to Java Annotations as well.
 
 ### Function forward declarations
 
@@ -121,13 +122,13 @@ someLargeFunction() {
 
 Now you can declare a function beforehand and implement it where it makes sense:
 ```
-function helperFunction: int (arg1: int, arg2: int)
+function helperFunction(arg1: int, arg2: int) -> int
 
 function someLargeFunction() ["mainFlow"]:
    ...
    helperFunction(x, y)
    
-function helperFunction: int (arg1: int, arg2: int):
+function helperFunction(arg1: int, arg2: int) -> int:
     ... arg1 ... arg2
     ...
 print("args are also lexically scoped and undefined here")
@@ -137,14 +138,16 @@ This helps let the code flow more naturally from top to bottom.
 
 ## Shell Strings
 
-Use `#(command)` syntax to pass the command directly to the shell.  
-This is similar to how in C/C++ you can "drop into" assembly.  E.g. `#(pwd)`.
+For regular commands you can simply type them as normal if they are the entire line or 
+use `#(command)` syntax to pass the command directly to the shell.  
+This is similar to how in C/C++ you can "drop into" assembly.  E.g. 
+```
+pwd
+// or
+currentWorkingDirectory: str = #(pwd) // we translate this into a command substitution as needed
+```
 
 `sed` commands need to be double escaped, as in `#(sed -i "s/sha256 \\".\\+\\?\\"/sha256 \\"$sha256sum\\"/" $formulaPath)`
-
-## Inlines (Command Substitutions)
-
-A `$(command)` syntax works just as you would expect in Bash and also has you drop into Bash directly.
 
 ```
 myFilename: str = "/tmp/tmp.txt"
