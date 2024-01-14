@@ -19,14 +19,19 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
 
 1. Increment version
     1. Update pom.xml with new version
-    2. Update Formula/bashpile.rb with new version
+    2. Update Formula/bashpile.rb with TODO to increment to new version before PR
     3. Update changelog with new version
-2. Do the thing
+2. Implement your feature or bugfix
     1. testrig TODO
     2. testrig tokens TODO
-    3. `mvn clean verify -Dmaven.test.skip=true -f pom.xml` and `mvn clean verify -Dskip.surefire.tests=true -f pom.xml`
-3. Test with a mvn clean verify and brew install
-    1. TODO steps for brew install
+    3. Build with Maven
+        1. `mvn clean verify -Dmaven.test.skip=true -f pom.xml`
+        2. `mvn clean verify -Dskip.surefire.tests=true -f pom.xml`
+        3. `mvn clean verify -Dskip.failsafe.tests=true -f pom.xml`
+3. Test with brew install
+    1. Install with the local formula
+        1. `brew uninstall bashpile; brew install --HEAD Formula/bashpile.rb` from the base directory of the project
+    2. If successful, bump the version in bashpile.rb, delete the TODO and checkin
 
 # Create a PR
 
