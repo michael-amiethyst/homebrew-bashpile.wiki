@@ -31,6 +31,7 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
 3. Test with brew install
     1. Install with the local formula
         1. `brew uninstall bashpile; brew install --HEAD Formula/bashpile.rb` from the base directory of the project
+        2. The debug version is `HOMEBREW_NO_INSTALL_FROM_API=1 brew install --build-from-source --verbose --debug --HEAD Formula/homebrew-bashpile.rb`
     2. If successful, bump the version in bashpile.rb, delete the TODO and checkin
 
 # Create a PR
