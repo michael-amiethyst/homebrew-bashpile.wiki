@@ -74,6 +74,9 @@ else:
 if isEmpty otherVar:
     // do something, isNotEmpty also a keyword
 
+if fileExists "/tmp/rando.txt":
+    // for any type of file (e.g. also directory)
+
 if #(cat filename | grep regex >/dev/null):
     // do something when regex found
 
