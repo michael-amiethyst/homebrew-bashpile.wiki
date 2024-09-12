@@ -19,7 +19,9 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
 
 1. Increment version
     1. Update pom.xml with new version
-    2. Update Formula/bashpile.rb with TODO to increment to new version before PR
+    2. Update Formula/bashpile.rb
+        1. Add TODO to end of the 'url' field to increment to new version before PR
+        2. Change 'head'->'branch' to your new branch name.  Add a TODO to change back to develop before PR
     3. Update changelog with new version
 2. Implement your feature or bugfix
     1. testrig TODO
