@@ -26,7 +26,7 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
 2. Implement your feature or bugfix
     1. testrig TODO
     2. testrig tokens TODO
-    3. Build with Maven
+    3. Build with Maven, Ensure that 'BASHPILE_HOME' is set to where you put this repo and PATH is correct as well (e.g. with GNU getopt first)
         1. `mvn clean verify -Dmaven.test.skip=true -f pom.xml`
         2. `mvn clean verify -Dskip.surefire.tests=true -f pom.xml`
         3. `mvn clean verify -Dskip.failsafe.tests=true -f pom.xml`
