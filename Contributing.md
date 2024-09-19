@@ -30,10 +30,8 @@ The BashpileVisitor delegates the implementation of visiting to a TranslationEng
         1. `mvn clean verify -Dmaven.test.skip=true -f pom.xml`
         2. `mvn clean verify -Dskip.surefire.tests=true -f pom.xml`
         3. `mvn clean verify -Dskip.failsafe.tests=true -f pom.xml`
-3. Test with brew install
-    1. Install with the local formula
-        1. `brew uninstall bashpile; brew install --HEAD Formula/bashpile.rb` from the base directory of the project
-        2. The debug version is `HOMEBREW_NO_INSTALL_FROM_API=1 brew install --build-from-source --verbose --debug --HEAD Formula/homebrew-bashpile.rb`
+3. Prepare for the PR
+    1. Run the steps in `.github/pull_request_template.md`
     2. If successful, bump the version in bashpile.rb, delete the TODO and checkin
 
 # Create a PR
